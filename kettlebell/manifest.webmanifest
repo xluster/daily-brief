@@ -1,7 +1,7 @@
 {
-  "name": "Kettlebell 15 min",
-  "short_name": "Kettlebell",
-  "description": "Programme kettlebell haut du corps et abdos, 15 minutes par jour, avec minuteur guidé.",
+  "name": "Haltères 15 min",
+  "short_name": "Haltères",
+  "description": "Programme haltères haut du corps et abdos, 15 minutes par jour, avec minuteur guidé.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
