@@ -61,6 +61,11 @@ header.top.hide{transform:translateY(-102%)}
 .bar h1 small{display:block;font-family:var(--body);font-weight:500;font-size:13px;color:var(--muted);letter-spacing:0}
 .pill{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;white-space:nowrap}
 .kgsel select{font:inherit;font-size:16px;font-weight:700;color:inherit;background:transparent;border:0;padding:0 2px}
+.ibtn{flex:none;display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:0}
+.ibtn svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+.ibtn[aria-expanded="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ibtn[hidden]{display:none}
+.subh{font-size:24px;line-height:1.1;margin:10px 0 -2px}
 
 nav.week{display:flex;gap:5px;padding:4px 16px 10px;max-width:720px;margin:0 auto}
 .chip{flex:1 1 0;min-width:0;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:6px 2px 5px;text-align:center;line-height:1.1;position:relative}
@@ -91,6 +96,7 @@ section.panel.active{display:flex}
 .weight .rec{display:block;margin-top:4px;opacity:.7;font-size:13px}
 .weight .kg{font-family:var(--display);font-weight:700;font-size:36px;line-height:1;white-space:nowrap;min-width:84px;text-align:center}
 .weight p{margin:0;font-size:14px;line-height:1.3}
+.go.done{background:var(--ok)}
 .go{display:block;width:100%;border:0;border-radius:14px;padding:16px;background:var(--accent);color:#fff;font-family:var(--display);font-size:24px;font-weight:700;letter-spacing:.02em;text-align:center;text-decoration:none}
 
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -105,6 +111,13 @@ section.panel.active{display:flex}
 .reps{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.15}
 .load{font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .cue{font-size:14px;color:var(--muted)}
+/* Encadré « Points clés » : les erreurs fréquentes à éviter pour chaque mouvement. */
+.tips{margin:6px 0 2px;padding:7px 10px 8px;border-left:3px solid var(--accent);border-radius:4px 8px 8px 4px;background:var(--surface)}
+.tips strong{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:2px}
+.tips ul{margin:0;padding-left:17px}
+.tips li{font-size:13.5px;line-height:1.3;color:var(--ink);margin:2px 0}
+.ptxt .tips{background:var(--bg)}
+.pex:not(.now) .tips,.player.easel .tips,html.tv .tips{display:none}
 .vid{align-self:flex-start;margin-top:2px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;padding:3px 0}
 .tl{display:flex;gap:4px;font-size:13px;color:var(--muted)}
 .tl span{min-width:0;border-radius:8px;background:var(--accent-soft);color:var(--ink);padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -165,6 +178,13 @@ code{font-size:.92em;background:var(--bg);border-radius:5px;padding:1px 5px}
 .pex.now{opacity:1;border-color:var(--accent)}
 .pex.now.rest{border-color:var(--ok)}
 .pfig{flex:0 0 36%;max-width:170px}
+/* Compteur de répétitions : dans le texte sur la liste, en surimpression sur la figure quand elle est en grand. */
+.pcount{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:8px;line-height:1.1;margin-top:2px}
+.pcount:empty,.pex:not(.now) .pcount{display:none}
+.pcount b{font-family:var(--display);font-weight:700;font-size:26px;color:var(--accent)}
+.pcount span{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.player.easel .pex.now,html.tv .pex.now{position:relative}
+.player.easel .pcount,html.tv .pcount{position:absolute;left:14px;top:10px;flex-direction:column;align-items:flex-start;margin:0;pointer-events:none}
 .ptxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .ptxt .ord{font-size:12px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;min-height:1em}
 .pex.rest .ord{color:var(--ok)}
@@ -212,6 +232,9 @@ code{font-size:.92em;background:var(--bg);border-radius:5px;padding:1px 5px}
   .player:not(.easel) .pex.now{display:flex;flex:1;min-height:0;flex-direction:column;align-items:stretch;justify-content:center}
   .player:not(.easel) .pfig{flex:1 1 auto;min-height:0;max-width:none;display:flex;justify-content:center}
   .player:not(.easel) .pfig .fig{width:auto;height:100%;max-width:100%}
+  .player:not(.easel) .pex.now{position:relative}
+  .player:not(.easel) .tips{display:none}
+  .player:not(.easel) .pcount{position:absolute;left:14px;top:10px;flex-direction:column;align-items:flex-start;margin:0;pointer-events:none}
   .player:not(.easel) .pclock{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
   .player:not(.easel) .ptime{font-size:clamp(70px,26vh,170px)}
   .player:not(.easel) .prow button{padding:10px 4px}
@@ -233,6 +256,47 @@ code{font-size:.92em;background:var(--bg);border-radius:5px;padding:1px 5px}
 .player.easel .prow button.main{font-size:34px}
 .player.easel .prow.nav button{font-size:17px}
 
+/* Écran de télévision (app iOS, recopie AirPlay) : la séance seule, en grand, sans commandes. */
+html.tv header.top,html.tv main,html.tv .pbar>button,html.tv .pctrl,html.tv .pvid,html.tv .pdone .btn,html.tv .pdone a,html.tv .pdone .how{display:none}
+html.tv body{padding:0;overflow:hidden}
+html.tv .player{padding:3.5vh 4vw}
+html.tv .pin{max-width:none;gap:1.6vh}
+html.tv .ptitle{order:0;font-size:4.2vh}
+html.tv .seg{height:1.3vh;border-radius:1vh}
+html.tv .prun{column-gap:4vw;row-gap:2vh;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"phase clock" "stage clock" "stage steps"}
+html.tv .pphase{font-size:2.6vh}
+html.tv .pex{display:none}
+html.tv .pex.now{display:flex;flex:1;min-height:0;flex-direction:column;align-items:stretch;justify-content:center;border-width:.3vh;border-radius:2vh;padding:2vh}
+html.tv .pfig{flex:1 1 auto;min-height:0;max-width:none;display:flex;justify-content:center}
+html.tv .pfig .fig{width:auto;height:100%;max-width:100%}
+html.tv .ptxt .ord{font-size:2.2vh}
+html.tv .pcount b{font-size:7vh}
+html.tv .pcount span{font-size:2.4vh}
+html.tv .ptxt b{font-size:3.6vh}
+html.tv .ptxt .reps{font-size:5.5vh}
+html.tv .ptxt .load{font-size:2.4vh}
+html.tv .pclock{flex-direction:column;align-items:flex-start;justify-content:center;gap:1.5vh}
+html.tv .ptime{font-size:32vh}
+html.tv .psub{font-size:2.8vh}
+html.tv .psub b{font-size:4.4vh}
+html.tv .step{border-radius:1.4vh;padding:1vh 1.2vh 1.6vh}
+html.tv .step .sl{font-size:2.2vh}
+html.tv .step .sd{font-size:3.4vh}
+html.tv .step i{height:.7vh}
+html.tv .pdone h2{font-size:12vh}
+html.tv .pdone .big{font-size:4vh}
+html.tv .pdone p{font-size:3vh}
+.tvidle{display:none}
+html.tv .tvidle{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;text-align:center}
+html.tv .tvidle h1{font-size:9vh}
+html.tv .tvidle p{margin:0;font-size:3.4vh;color:var(--muted)}
+html.tv body.lock .tvidle{display:none}
+dialog.sheet{border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:18px;max-width:min(440px,calc(100vw - 32px))}
+dialog.sheet::backdrop{background:rgba(0,0,0,.45)}
+dialog.sheet h2{font-size:24px;margin-bottom:8px}
+dialog.sheet ol{margin:0 0 12px;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+dialog.sheet p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+
 /* Grand écran intérieur ouvert : séance sur deux colonnes */
 @media (min-width:820px){
   main{max-width:1040px}
@@ -248,9 +312,22 @@ code{font-size:.92em;background:var(--bg);border-radius:5px;padding:1px 5px}
 </style>
 </head>
 <body>
+<div class="tvidle" aria-hidden="true"><h1>Kettlebell 15 min</h1><p>Lance une séance sur l'iPhone : elle s'affichera ici.</p></div>
+<dialog class="sheet" id="tvSheet" aria-labelledby="tvSheetT">
+  <h2 id="tvSheetT">Sur la télé</h2>
+  <ol>
+    <li>Ouvre le centre de contrôle (glisse vers le bas depuis le coin en haut à droite).</li>
+    <li>Touche « Recopie de l'écran », puis ton Apple TV.</li>
+    <li>Reviens ici : pendant la séance, la télé montre l'animation, le chrono et les étapes en grand. Les commandes restent sur l'iPhone.</li>
+  </ol>
+  <p>iOS ne permet pas à une app de lancer la recopie elle-même.</p>
+  <form method="dialog"><button class="btn" value="ok">OK</button></form>
+</dialog>
 <header class="top">
   <div class="bar">
     <h1>Kettlebell 15 min<small id="weekSum">Haut du corps et abdos</small></h1>
+    <button type="button" class="ibtn" id="tvBtn" hidden aria-label="Afficher la séance sur la télé"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21l4-4 4 4"/></svg></button>
+    <button type="button" class="ibtn" id="menuBtn" aria-expanded="false" aria-controls="p-guide" aria-label="Menu : réglages et guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="menuIco" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
   <nav class="week" id="week" role="tablist" aria-label="Jours de la semaine"></nav>
 </header>
@@ -260,7 +337,28 @@ code{font-size:.92em;background:var(--bg);border-radius:5px;padding:1px 5px}
 
   <section class="panel" id="p-guide" role="tabpanel">
     <div class="intro">
-      <h2>Guide</h2>
+      <h2>Réglages</h2>
+    </div>
+
+    <div class="card">
+      <h3>Voix et musique</h3>
+      <p class="how">Sur iPhone, une web app doit choisir : soit son audio se superpose à ta musique, soit il passe en mode silencieux. Safari ne permet pas les deux à la fois.</p>
+      <div class="modes" role="radiogroup" aria-label="Mode audio">
+        <button type="button" class="mode" role="radio" data-mix="1" aria-checked="true"><b>Musique</b><span>La voix et les bips se superposent à ta musique, sans la couper. Le mode silencieux de l'iPhone les rend muets : désactive-le le temps de la séance.</span></button>
+        <button type="button" class="mode" role="radio" data-mix="0" aria-checked="false"><b>Silencieux</b><span>La voix et les bips passent même en mode silencieux. En contrepartie, ils mettent en pause la musique des autres apps.</span></button>
+      </div>
+      <button type="button" class="btn" id="voiceTest">Tester le son</button>
+      <p class="how">Le bouton « Musique » ou « Silencieux », en haut de la séance, fait le même réglage. La voix est enregistrée dans l'app et fonctionne hors ligne (voix de synthèse Piper, données SIWIS, CC BY 4.0).</p>
+    </div>
+
+    <div class="card">
+      <h3>Historique</h3>
+      <p class="how" id="histTxt"></p>
+      <button type="button" class="btn" id="histReset">Effacer l'historique</button>
+    </div>
+
+    <div class="intro">
+      <h2 class="subh">Guide</h2>
       <p>Cinq séances de 15 minutes du lundi au vendredi, haut du corps et abdos, avec un seul réglage de poids par séance. Le week-end, deux séances bonus facultatives.</p>
     </div>
 
@@ -270,7 +368,7 @@ code{font-size:.92em;background:var(--bg);border-radius:5px;padding:1px 5px}
         <thead><tr><th>Jour</th><th>Séance</th><th>Poids</th><th>Exercices</th></tr></thead>
         <tbody id="ovRows"></tbody>
       </table></div>
-      <p class="how">Les jours de tirage (lundi, mercredi, vendredi) alternent avec les jours de poussée (mardi, jeudi). Un même muscle n'est donc jamais travaillé deux jours de suite et récupère 48 heures.</p>
+      <p class="how">Les jours de poussée (lundi, mercredi, vendredi) alternent avec les jours de tirage (mardi, jeudi). Chaque muscle travaille deux fois par semaine, jamais deux jours de suite : il récupère au moins 48 heures.</p>
     </div>
 
     <div class="card">
@@ -278,15 +376,15 @@ code{font-size:.92em;background:var(--bg);border-radius:5px;padding:1px 5px}
       <div class="tw"><table>
         <thead><tr><th>Muscle</th><th>Lun. à ven.</th><th>Avec les bonus</th></tr></thead>
         <tbody class="num">
-          <tr><td>Dos</td><td>16 <small>(12 rowing, 4 pull-over)</small></td><td>16</td></tr>
-          <tr><td>Épaules</td><td>8 <small>(développé)</small></td><td>12 <small>(+ halos)</small></td></tr>
-          <tr><td>Pectoraux</td><td>8 <small>(développé au sol)</small></td><td>8</td></tr>
-          <tr><td>Biceps</td><td>8 <small>(curl) + rowing</small></td><td>8</td></tr>
-          <tr><td>Triceps</td><td>16 <small>(via les développés)</small></td><td>20 <small>(+ extensions)</small></td></tr>
-          <tr><td>Abdos</td><td>10</td><td>18</td></tr>
+          <tr><td>Dos</td><td>8 <small>(rowing mardi, rowing coude écarté jeudi)</small></td><td>12 <small>(+ rowing avec pause)</small></td></tr>
+          <tr><td>Pectoraux</td><td>8 <small>(développé au sol lundi et mercredi)</small></td><td>8</td></tr>
+          <tr><td>Épaules</td><td>8 <small>(échelle mercredi, développé vendredi)</small> + 4 arrière d'épaule</td><td>8 + 4</td></tr>
+          <tr><td>Biceps</td><td>8 <small>(curl mardi, curl marteau jeudi)</small></td><td>12 <small>(+ curl)</small></td></tr>
+          <tr><td>Triceps</td><td>8 <small>(extensions lundi et vendredi)</small> + 16 via les développés</td><td>8 + 16</td></tr>
+          <tr><td>Abdos</td><td>10</td><td>20</td></tr>
         </tbody>
       </table></div>
-      <p class="how">Le dos reçoit le plus de volume : c'est le plus gros groupe musculaire du haut du corps, et il compense la position penchée du vélo.</p>
+      <p class="how">Du lundi au vendredi, chaque groupe reçoit 8 séries directes. Les triceps et l'avant des épaules travaillent en plus pendant chaque développé. Le samedi bonus ajoute du dos et des biceps, utile pour compenser la position penchée du vélo.</p>
     </div>
 
     <div class="card">
@@ -303,17 +401,6 @@ code{font-size:.92em;background:var(--bg);border-radius:5px;padding:1px 5px}
     </div>
 
     <div class="card">
-      <h3>Voix et musique</h3>
-      <p class="how">Sur iPhone, une web app doit choisir : soit son audio se superpose à ta musique, soit il passe en mode silencieux. Safari ne permet pas les deux à la fois.</p>
-      <div class="modes" role="radiogroup" aria-label="Mode audio">
-        <button type="button" class="mode" role="radio" data-mix="1" aria-checked="true"><b>Musique</b><span>La voix et les bips se superposent à ta musique, sans la couper. Le mode silencieux de l'iPhone les rend muets : désactive-le le temps de la séance.</span></button>
-        <button type="button" class="mode" role="radio" data-mix="0" aria-checked="false"><b>Silencieux</b><span>La voix et les bips passent même en mode silencieux. En contrepartie, ils mettent en pause la musique des autres apps.</span></button>
-      </div>
-      <button type="button" class="btn" id="voiceTest">Tester le son</button>
-      <p class="how">Le bouton « Musique » ou « Silencieux », en haut de la séance, fait le même réglage. La voix est enregistrée dans l'app et fonctionne hors ligne (voix de synthèse Piper, données SIWIS, CC BY 4.0).</p>
-    </div>
-
-    <div class="card">
       <h3>iPhone Duo et mode chevalet</h3>
       <ul class="list">
         <li><b>En tente ou à l'horizontale :</b> l'animation passe à gauche, le chrono et les commandes à droite.</li>
@@ -325,10 +412,10 @@ code{font-size:.92em;background:var(--bg);border-radius:5px;padding:1px 5px}
     <div class="card">
       <h3>Progresser</h3>
       <ul class="list">
-        <li><b>Départ :</b> les poids conseillés, de 12 à 16 kg selon la séance. Si une séance est trop dure, touche − sur cette séance.</li>
-        <li><b>D'abord les répétitions :</b> vise le haut de chaque fourchette dans le temps de l'étape, sans accélérer le mouvement.</li>
-        <li><b>Ensuite le poids :</b> quand une séance passe en haut des fourchettes sur tous les tours, touche + sur cette séance (2 kg de plus) et repars du bas des fourchettes.</li>
-        <li><b>À 20 kg :</b> ralentis la descente à 3 secondes et ajoute des pauses pour continuer à progresser.</li>
+        <li><b>Départ :</b> les poids conseillés, 11 ou 14 kg selon la séance. Si une séance est trop dure, touche − sur cette séance.</li>
+        <li><b>D'abord les répétitions :</b> vise le haut de chaque fourchette dans le temps de l'étape, sans accélérer le mouvement. Les fourchettes sont larges exprès : ta kettlebell monte par crans de 3 kg (2, 5, 8, 11, 14, 17, 20), soit environ 20 % de plus d'un coup.</li>
+        <li><b>Ensuite le poids :</b> quand une séance passe en haut des fourchettes sur tous les tours, deux fois de suite, touche + sur cette séance (un cran, 3 kg de plus) et repars du bas des fourchettes.</li>
+        <li><b>À 20 kg, le maximum de ta kettlebell :</b> ralentis la descente à 3 secondes et ajoute des pauses pour continuer à progresser.</li>
       </ul>
     </div>
 
@@ -342,12 +429,6 @@ code{font-size:.92em;background:var(--bg);border-radius:5px;padding:1px 5px}
         <li>À la fin d'une séance, touche « Enregistrer dans Apple Santé » : le raccourci reçoit la durée et l'ajoute à tes anneaux.</li>
       </ol>
       <p class="how">Si tu as une Apple Watch, lancer un entraînement « Musculation » sur la montre reste plus fiable et mesure le cœur.</p>
-    </div>
-
-    <div class="card">
-      <h3>Historique</h3>
-      <p class="how" id="histTxt"></p>
-      <button type="button" class="btn" id="histReset">Effacer l'historique</button>
     </div>
 
     <div class="card warn">
@@ -400,7 +481,7 @@ code{font-size:.92em;background:var(--bg);border-radius:5px;padding:1px 5px}
       <p class="big" id="dSum"></p>
       <p id="dWeek"></p>
       <a class="go" id="dHealth" href="#">Enregistrer dans Apple Santé</a>
-      <p class="how">Demande le raccourci « Kettlebell » sur ton iPhone (voir le Guide). Sans lui, ce bouton ne fait rien.</p>
+      <p class="how" id="dHealthHow">Demande le raccourci « Kettlebell » sur ton iPhone (voir le Guide, dans le menu ☰). Sans lui, ce bouton ne fait rien.</p>
       <button type="button" class="btn" id="dClose">Fermer</button>
     </div>
   </div>
@@ -497,7 +578,7 @@ var EX={
   row:{fs:-1,kb:1,chair:1,poses:[ext(ROW,{a1:[88,90]}),ext(ROW,{a1:[205,80]})]},
   pullover:{fs:1,mat:1,kb:'both',mv:1.1,poses:[ly(UP),ly({a1:[-22,-6],a2:[-18,-3],kd:0})]},
   curl:{fs:-1,kb:'both',poses:[stS({hp:[56,60],a1:[84,86],a2:[88,90],kd:90}),stS({hp:[56,60],a1:[86,-62],a2:[90,-58],kd:40})]},
-  tri:{fs:-1,kb:'both',kback:1,poses:[stS({hp:[60,60],a1:[-84,165],a2:[-88,168],kd:90}),stS({hp:[60,60],a1:[-92,-96],a2:[-88,-92],kd:90})]},
+  tri:{fs:-1,kb:'both',kback:1,from:1,poses:[stS({hp:[60,60],a1:[-84,165],a2:[-88,168],kd:90}),stS({hp:[60,60],a1:[-92,-96],a2:[-88,-92],kd:90})]},
   halo:{front:1,kb:'both',cycle:1,mv:0.75,hold:0.05,poses:[
     stF({a1:{to:[63,44],pick:'D'},a2:{to:[57,44],pick:'D'},kd:-90}),
     stF({a1:{to:[77,25],pick:'R'},a2:{to:[71,25],pick:'D'},kd:-90}),
@@ -507,11 +588,18 @@ var EX={
   crunch:{fs:1,mat:1,kb:'both',mv:0.8,poses:[ly(ext(HUG,{hd:-2})),ly(ext(HUG,{t:-20,hd:-42}))]},
   legraise:{fs:1,mat:1,kb:'both',mv:1.1,poses:[lyS(ext(UP,{l1:[178,180],l2:[175,178]})),lyS(ext(UP,{l1:[-97,-95],l2:[-92,-91]}))]},
   sidebend:{front:1,kb:1,poses:[stF({a1:[90,90],a2:{to:[52,57],pick:'L'}}),stF({t:-72,hd:-68,a1:[90,90],a2:{to:[52,57],pick:'L'}})]},
-  deadbug:{fs:1,mat:1,kb:'both',cycle:1,seq:[0,1,0,2],poses:[
+  deadbug:{fs:1,mat:1,kb:'both',cycle:1,rpc:2,seq:[0,1,0,2],poses:[
     lyS(ext(UP,{l1:[-95,180],l2:[-88,176]})),
     lyS(ext(UP,{l1:[188,184],l2:[-88,176]})),
     lyS(ext(UP,{l1:[-95,180],l2:[190,186]}))]},
-  suitcase:{front:1,kb:1,poses:[stF({a1:[90,90],a2:[97,92]})]}
+  suitcase:{front:1,kb:1,poses:[stF({a1:[90,90],a2:[97,92]})]},
+  /* Russian twist, vu de profil : assis, buste incliné en arrière, la kettlebell passe de la hanche proche (devant)
+     à la hanche éloignée (derrière le buste) en remontant devant la poitrine. La personne regarde vers la gauche :
+     la hanche proche est son côté gauche, l'éloignée son côté droit. La 1re répétition va donc à droite. */
+  twist:{fs:1,mat:1,kb:'both',cycle:1,rpc:2,mv:0.8,hold:0.1,seq:[0,1,2,1],poses:[
+    ly({t:-53,hd:-38,a1:{to:[38,83],pick:'D'},a2:{to:[41,82],pick:'D'},kd:-90}),
+    ly({t:-56,hd:-62,a1:{to:[40,68],pick:'D'},a2:{to:[43,67],pick:'D'},kd:-90}),
+    ly({t:-58,hd:-80,a1:{to:[59,86],pick:'D'},a2:{to:[62,85],pick:'D'},kd:-90,kz:1})]}
 };
 Object.keys(EX).forEach(function(k){
   var ex=EX[k], s=ex.seq||ex.poses.map(function(_,i){return i;}), st=[], i;
@@ -524,11 +612,19 @@ Object.keys(EX).forEach(function(k){
 });
 function at(ex,time){
   var st=ex._st; if(!st.length) return ex._n[0];
-  var mv=ex.mv||0.9, hold=ex.hold==null?0.35:ex.hold, per=mv+hold, tt=time%(per*st.length), i=Math.floor(tt/per);
+  var mv=ex.mv||0.9, hold=ex.hold==null?0.35:ex.hold, per=mv+hold, tt=time%(per*st.length), i=Math.min(st.length-1,Math.floor(tt/per)); /* arrondi flottant : jamais au-delà de la dernière étape */
   var x=Math.min(1,(tt-i*per)/mv), u=0.5-0.5*Math.cos(Math.PI*x);
   return mix(ex._n[st[i][0]],ex._n[st[i][1]],u);
 }
 function inner(key,time){ var ex=EX[key]; return base(ex)+body(ex,at(ex,time)); }
+/* Image à une position donnée du cycle (c de 0 à 1, null = position de départ), en miroir pour l'autre bras. */
+function frame(key,c,m){
+  var ex=EX[key]; if(!ex) return '';
+  var len=((ex.mv||0.9)+(ex.hold==null?0.35:ex.hold))*ex._st.length;
+  /* from:1 : la répétition part de la 2e pose (bras tendus pour l'extension triceps). */
+  var s=base(ex)+body(ex,(c==null||!ex._st.length)?ex._n[ex.from||0]:at(ex,((c+(ex.from?0.5:0))%1)*len));
+  return m?'<g transform="matrix(-1 0 0 1 120 0)">'+s+'</g>':s;
+}
 function still(key){ var ex=EX[key], s=base(ex); if(ex._n.length>1) s+='<g opacity="0.3">'+body(ex,ex._n[1])+'</g>'; return s+body(ex,ex._n[0]); }
 function svg(key){
   if(!EX[key]) return '';
@@ -546,12 +642,15 @@ function start(){
     var els=document.querySelectorAll('svg.fig'), vh=window.innerHeight, i, el, b;
     for(i=0;i<els.length;i++){ el=els[i]; b=el.getBoundingClientRect();
       if(b.width===0 || b.bottom<0 || b.top>vh) continue;
-      el.innerHTML=inner(el.getAttribute('data-fig'),(now-t0)/1000);
+      /* Figure de l'exercice en cours : elle suit le chrono de l'étape (api.drive), répétition par répétition. */
+      var d=api.drive&&el.hasAttribute('data-sync')?api.drive():null;
+      el.innerHTML=d?frame(el.getAttribute('data-fig'),d.c,d.m):inner(el.getAttribute('data-fig'),(now-t0)/1000);
     }
   }
   requestAnimationFrame(loop);
 }
-return {svg:svg, start:start, inner:inner, still:still, keys:Object.keys(EX), EX:EX};
+var api={svg:svg, start:start, inner:inner, still:still, frame:frame, keys:Object.keys(EX), EX:EX, drive:null};
+return api;
 })();
 
 
@@ -562,7 +661,9 @@ return {svg:svg, start:start, inner:inner, still:still, keys:Object.keys(EX), EX
 var X={
   row:{sp:3,n:"Rowing à un bras, en appui",s:"Rowing",fig:"row",v:"kettlebell single arm row technique",c:"Main libre sur une chaise, dos plat. Tire le coude vers la hanche sans tourner le buste, puis redescends lentement."},
   rowP:{sp:4.5,n:"Rowing à un bras, avec pause",s:"Rowing",fig:"row",v:"kettlebell single arm row technique",c:"Même mouvement, avec 2 secondes de pause en haut, coude contre la hanche. La pause rend le poids nettement plus difficile."},
+  rowW:{sp:3,n:"Rowing à un bras, coude écarté",s:"Rowing écarté",fig:"row",v:"kettlebell rear delt row",c:"Main libre sur une chaise, dos plat. Tire le coude vers le côté, bras à 60° du buste, jusqu'à la hauteur de la poitrine, puis redescends lentement. Le haut du dos et l'arrière de l'épaule travaillent."},
   curl:{sp:4.5,n:"Curl à deux mains",s:"Curl",fig:"curl",v:"kettlebell goblet curl",c:"Kettlebell tenue par les cornes, coudes collés au corps, sans balancer le buste. Redescends en 3 secondes."},
+  curlH:{sp:4.5,n:"Curl marteau à deux mains",s:"Curl marteau",fig:"curl",v:"kettlebell hammer curl two hands",c:"Les deux mains serrées autour de la poignée, pouces vers le haut, kettlebell pendante. Coudes collés au corps, monte sans balancer le buste, redescends en 3 secondes."},
   po:{sp:4,fl:1,n:"Pull-over au sol",s:"Pull-over",fig:"pullover",v:"kettlebell pullover floor",c:"Allongé, genoux pliés, kettlebell tenue par les cornes au-dessus de la poitrine. Descends derrière la tête, bras presque tendus, côtes basses."},
   press:{sp:3.5,n:"Développé au-dessus de la tête, un bras",s:"Développé",fig:"press",v:"kettlebell overhead press single arm technique",c:"Départ kettlebell à l'épaule, coude contre les côtes, poignet droit. Pousse à la verticale jusqu'au bras tendu. Fessiers et abdos serrés, sans cambrer."},
   ladder:{sp:3.5,n:"Développé au-dessus de la tête, en échelle",s:"Échelle",fig:"press",sw:false,v:"kettlebell press ladder",c:"Échelle 1-2-3 : 1 développé par bras, puis 2, puis 3, en changeant de main à chaque marche. Si la marche 3 est impossible, arrête-toi à 1-2."},
@@ -574,10 +675,32 @@ var X={
   sbend:{sp:3,n:"Flexion latérale",s:"Flexion lat.",fig:"sidebend",v:"kettlebell side bend obliques",c:"Kettlebell dans une main, l'autre sur la hanche. Penche-toi lentement du côté du poids, puis remonte avec les obliques opposés. Bassin immobile."},
   halo:{sp:4,n:"Halo",s:"Halo",fig:"halo",v:"kettlebell halo exercise",c:"Kettlebell tenue par les cornes devant la poitrine. Fais-la tourner lentement autour de la tête, au plus près, puis change de sens. Buste gainé, immobile."},
   tri:{sp:3.5,n:"Extension triceps au-dessus de la tête",s:"Triceps",fig:"tri",v:"kettlebell overhead triceps extension",c:"Kettlebell tenue par les cornes au-dessus de la tête. Descends-la derrière la nuque, coudes pointés vers le haut, puis tends les bras."},
+  twist:{sp:2.5,fl:1,sw:false,n:"Russian twist",s:"Russian twist",fig:"twist",v:"kettlebell russian twist",c:"Assis, genoux pliés, talons au sol, buste incliné en arrière, dos droit. Kettlebell tenue par les cornes devant le ventre : tourne les épaules pour l'amener près d'une hanche, puis de l'autre. Une répétition par côté, en alternant."},
   suit:{sp:0,n:"Tenue valise",s:"Valise",fig:"suitcase",v:"kettlebell suitcase hold",c:"Debout, kettlebell dans une main le long du corps. Reste parfaitement droit sans pencher : les obliques travaillent pour te tenir."},
   dbug:{sp:3.5,fl:1,n:"Dead bug avec kettlebell",s:"Dead bug",fig:"deadbug",sw:false,v:"kettlebell dead bug",c:"Kettlebell tenue à bras tendus au-dessus de la poitrine. Tends une jambe à la fois, lentement, bas du dos plaqué au sol."}
 };
-function E(k,r,t,o){ var e={},b=X[k],i; for(i in b) e[i]=b[i]; e.r=r; e.t=t; e.vq=b.v; if(o) for(i in o) e[i]=o[i]; return e; }
+/* Points clés de chaque mouvement (erreurs fréquentes), d'après des sources d'entraînement reconnues. Les variantes reprennent ceux du mouvement de base. */
+var TIPS={
+  row:["Épaule basse, loin de l'oreille, du début à la fin", "Buste fixe : ne pivote pas pour hisser la kettlebell", "Arrête quand le bras est aligné avec le dos, pas plus haut"],
+  rowW:["Garde le bras écarté : s'il se recolle, c'est un rowing", "Si tu sens surtout le haut des trapèzes, monte moins haut", "Buste fixe, sans élan ni rotation"],
+  curl:["Coudes collés aux flancs, ils ne partent pas devant", "Ne te penche pas en arrière pour lancer la charge", "Redescends lentement jusqu'aux bras tendus"],
+  curlH:["Épaules basses : ne les hausse pas en montant", "Coudes fixes : s'ils avancent, la charge est trop lourde", "Aucun élan du buste, descente lente"],
+  po:["Bas du dos collé au sol : s'il décolle, raccourcis", "Côtes basses quand la kettlebell passe derrière la tête", "Expire en descendant, bouge lentement, sans à-coup"],
+  press:["Épaule tirée vers le bas avant de pousser, sans hausser", "Fesses et ventre serrés : ne cambre pas, ne penche pas", "Poignet droit, coude bien sous la kettlebell"],
+  fp:["Coude à environ 45° du buste, pas écarté à angle droit", "Poignet droit, charge sur le talon de la main", "Pour la prendre, roule sur le côté, ne la lève pas bras tendu"],
+  situp:["Kettlebell collée au sternum, jamais vers le cou", "Monte avec les abdos, sans élan ni coup de tête", "Redescends lentement, sans te laisser retomber"],
+  crunch:["Nuque neutre : ni menton rentré, ni menton tendu", "Décolle juste les omoplates, pas tout le dos", "Expire en montant et tiens 1 seconde en haut"],
+  lraise:["Bas du dos plaqué : remonte avant qu'il ne décolle", "Descends les jambes lentement, ne les laisse pas tomber", "Plie un peu les genoux si ton dos se creuse"],
+  sbend:["Penche-toi sur le côté, ni vers l'avant ni vers l'arrière", "Bassin et jambes fixes, seul le buste s'incline", "Remonte avec la taille, sans élan"],
+  halo:["Tête droite et fixe : c'est la kettlebell qui tourne", "Ventre serré, ne cambre pas quand elle passe derrière", "Fais un petit cercle, près de la tête, lentement"],
+  tri:["Coudes près des oreilles, ils ne s'écartent pas", "Côtes basses, fesses serrées : ne cambre pas", "Descends selon ton confort d'épaule, stoppe si ça pince"],
+  twist:["Tourne les épaules et la poitrine, pas seulement les bras", "Dos droit et poitrine ouverte : ne t'enroule pas", "Talons au sol ; si le bas du dos tire, garde la kettlebell plus près du ventre"],
+  suit:["Reste droit, ne penche pas vers la kettlebell", "Épaules à la même hauteur, l'épaule chargée ne tombe pas", "Côtes basses, ventre serré, regard droit devant"],
+  dbug:["Bas du dos plaqué : réduis l'amplitude s'il décolle", "Bouge lentement, sans à-coups", "Respire normalement, ne bloque pas ton souffle"]
+};
+var TIP_OF={rowP:"row",ladder:"press",fpP:"fp"};
+function tipsHtml(e){ var L=TIPS[e.k]||TIPS[TIP_OF[e.k]]; return L&&L.length?'<div class="tips"><strong>Points clés</strong><ul>'+L.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join("")+'</ul></div>':""; }
+function E(k,r,t,o){ var e={},b=X[k],i; for(i in b) e[i]=b[i]; e.k=k; e.r=r; e.t=t; e.vq=b.v; if(o) for(i in o) e[i]=o[i]; return e; }
 function Wm(k,r,t){ return E(k,r,t,{c:"",v:"",warm:true}); }
 function per(s){ var m=Math.floor(s/60), r=s%60; return (m?m+" min":"")+(r?(m?" ":"")+r+(m?"":" s"):""); }
 function warm(a,b){ return {kind:"timed",name:"Échauffement",sec:120,how:"Une série lente de chaque exercice, à mi-effort, puis mise en place.",ex:[a,b]}; }
@@ -588,31 +711,31 @@ function fin(a,rest,name){ return {kind:"rounds",name:name||"Abdos",rounds:2,per
    + 5 s pour changer de bras, + 5 s pour s'installer au sol. Arrondi aux 5 s. */
 var ORDER=["lun","mar","mer","jeu","ven","sam","dim"];
 var SESSIONS={
-  lun:{day:"Lundi",letter:"L",tab:"Dos",title:"Dos et biceps",kg:16,wk:"dosbi",why:"Le curl à deux mains fixe la limite. Le rowing supporterait plus : compense avec une descente lente.",blocks:[
-    warm(Wm("row","6 lents par bras",55),Wm("curl","6 lents",35)),
-    main(E("row","12 par bras",75),E("curl","8–10",45),40),
-    fin(E("situp","8–10",50),40)]},
-  mar:{day:"Mardi",letter:"M",tab:"Pecs",title:"Épaules et pecs, échelle",kg:14,wk:"mar",why:"Le développé à un bras fixe la limite. Monte dès que les 4 échelles passent proprement.",blocks:[
-    warm(Wm("press","3 lents par bras",35),Wm("fp","5 lents par bras",50)),
-    main(E("ladder","1-2-3 par bras",60),E("fp","8 par bras",65),35),
-    fin(E("crunch","12–15",50),40)]},
-  mer:{day:"Mercredi",letter:"M",tab:"Dos",title:"Dos",kg:16,wk:"mer",why:"Le pull-over fixe la limite : bras presque tendus, la charge pèse vite.",blocks:[
-    warm(Wm("row","6 lents par bras",55),Wm("po","6 lents",35)),
-    main(E("rowP","8 par bras",80),E("po","8–10",45),35),
+  lun:{day:"Lundi",letter:"L",tab:"Pecs",title:"Pecs et triceps",kg:14,wk:"pectri",why:"Le développé au sol avec pause fixe la limite. À l'extension au-dessus de la tête, coudes serrés et pointés vers le plafond, sans cambrer.",blocks:[
+    warm(Wm("fp","5 lents par bras",50),Wm("tri","6 lents",35)),
+    main(E("fpP","6–8 par bras",80),E("tri","8–12",45),35),
     fin(E("lraise","10",45),45)]},
-  jeu:{day:"Jeudi",letter:"J",tab:"Pecs",title:"Épaules et pecs, séries",kg:14,wk:"jeu",why:"6 développés stricts d'affilée par bras : à poids égal, c'est plus dur que l'échelle du mardi.",blocks:[
-    warm(Wm("press","3 lents par bras",35),Wm("fp","5 lents par bras",50)),
-    main(E("press","5–6 par bras",50),E("fpP","6 par bras",65),40),
-    fin(E("sbend","10 par côté",65),30)]},
-  ven:{day:"Vendredi",letter:"V",tab:"Dos",title:"Dos et biceps",kg:16,wk:"dosbi",why:"Le curl à deux mains fixe la limite. Le rowing supporterait plus : compense avec une descente lente.",blocks:[
+  mar:{day:"Mardi",letter:"M",tab:"Dos",title:"Dos et biceps",kg:14,wk:"dosbi",why:"Le curl à deux mains fixe la limite. Le rowing supporterait plus : compense avec une descente lente.",blocks:[
     warm(Wm("row","6 lents par bras",55),Wm("curl","6 lents",35)),
-    main(E("row","12 par bras",75),E("curl","8–10",45),40),
+    main(E("row","10–12 par bras",75),E("curl","6–10",45),40),
     fin(E("situp","8–10",50),40)]},
-  sam:{day:"Samedi",letter:"S",tab:"Bonus",title:"Épaules et triceps",kg:12,wk:"sam",why:"Le halo et l'extension triceps se font au-dessus de la tête : reste léger.",bonus:true,blocks:[
-    warm(Wm("halo","3 par sens",35),Wm("tri","6 lents",35)),
-    main(E("halo","5 par sens",45),E("tri","8–12",45),60),
-    fin(E("suit","30 s par côté",65),30,"Gainage")]},
-  dim:{day:"Dimanche",letter:"D",tab:"Bonus",title:"Abdos",kg:12,wk:"dim",why:"Tu tiens la kettlebell à bras tendus pendant les relevés de jambes : inutile de charger plus.",bonus:true,blocks:[
+  mer:{day:"Mercredi",letter:"M",tab:"Épaules",title:"Épaules et pecs, échelle",kg:14,wk:"mar",why:"Le développé à un bras fixe la limite. Monte dès que les 4 échelles passent proprement.",blocks:[
+    warm(Wm("press","3 lents par bras",35),Wm("fp","5 lents par bras",50)),
+    main(E("ladder","1-2-3 par bras",60),E("fp","6–8 par bras",65),35),
+    fin(E("crunch","12–15",50),40)]},
+  jeu:{day:"Jeudi",letter:"J",tab:"Dos",title:"Haut du dos et biceps",kg:14,wk:"ven",why:"Le curl marteau fixe la limite. Au rowing coude écarté, l'arrière des épaules fatigue vite : baisse d'un cran si le buste tourne.",blocks:[
+    warm(Wm("rowW","6 lents par bras",55),Wm("curlH","6 lents",35)),
+    main(E("rowW","10–12 par bras",75),E("curlH","6–10",45),40),
+    fin(E("dbug","6 par côté",50),40)]},
+  ven:{day:"Vendredi",letter:"V",tab:"Bras",title:"Épaules et triceps, séries",kg:14,wk:"jeu",why:"6 développés stricts d'affilée par bras fixent la limite. À l'extension au-dessus de la tête, coudes serrés et pointés vers le plafond, sans cambrer.",blocks:[
+    warm(Wm("press","3 lents par bras",35),Wm("tri","6 lents",35)),
+    main(E("press","4–6 par bras",50),E("tri","8–12",45),60),
+    fin(E("sbend","10 par côté",65),30)]},
+  sam:{day:"Samedi",letter:"S",tab:"Bonus",title:"Dos, biceps et obliques",kg:14,wk:"samdos",why:"Le curl fixe la limite. Au Russian twist, 14 kg pèsent vite en rotation : garde la kettlebell près du ventre.",bonus:true,blocks:[
+    warm(Wm("row","6 lents par bras",55),Wm("curl","6 lents",35)),
+    main(E("rowP","6–8 par bras",80),E("curl","6–10",45),35),
+    fin(E("twist","6–10 par côté",55),30,"Obliques")]},
+  dim:{day:"Dimanche",letter:"D",tab:"Bonus",title:"Abdos",kg:11,wk:"dim",why:"Tu tiens la kettlebell à bras tendus pendant les relevés de jambes : inutile de charger plus.",bonus:true,blocks:[
     warm(Wm("crunch","8 lents",40),Wm("dbug","5 par côté",45)),
     main(E("situp","8–10",50),E("lraise","10",45),55),
     fin(E("dbug","8 par côté",60),40,"Gainage")]}
@@ -644,10 +767,15 @@ function weekStart(){ var d=new Date(); d.setDate(d.getDate()-((d.getDay()+6)%7)
 var TODAY=ORDER[(new Date().getDay()+6)%7];
 
 /* ---------- Données locales ---------- */
-var store={voice:true,sound:true,mix:true,kgBy:{},log:[]};
-try{ var raw=localStorage.getItem("kb15-v2"); if(raw){ var o=JSON.parse(raw); if(o&&typeof o==="object"){ if(o.kgBy&&typeof o.kgBy==="object") Object.keys(o.kgBy).forEach(function(k){ var v=+o.kgBy[k]; if(v>=4&&v<=40) store.kgBy[k]=v; }); store.voice=o.voice!==false; store.sound=o.sound!==false; store.mix=o.mix!==false; if(Array.isArray(o.log)) store.log=o.log.filter(function(e){return e&&e.d&&SESSIONS[e.id];}); } } }catch(e){}
+/* Crans de la kettlebell réglable : 2 à 20 kg par pas de 3 kg. Une valeur hors crans est ramenée au cran inférieur. */
+var KGS=[2,5,8,11,14,17,20];
+function snapKg(v){ var i, r=KGS[0]; for(i=0;i<KGS.length;i++) if(KGS[i]<=v) r=KGS[i]; return r; }
+var store={v:2,voice:true,sound:true,mix:true,kgBy:{},log:[]};
+try{ var raw=localStorage.getItem("kb15-v2"); if(raw){ var o=JSON.parse(raw); if(o&&typeof o==="object"){ if(o.kgBy&&typeof o.kgBy==="object") Object.keys(o.kgBy).forEach(function(k){ var v=+o.kgBy[k]; if(v>=2&&v<=40) store.kgBy[k]=snapKg(v); }); store.voice=o.voice!==false; store.sound=o.sound!==false; store.mix=o.mix!==false; if(Array.isArray(o.log)) store.log=o.log.filter(function(e){return e&&e.d&&SESSIONS[e.id];});
+  /* Avant la v2, le vendredi partageait le réglage de poids du lundi. */
+  if(o.v!==2 && store.kgBy.dosbi && !store.kgBy.ven) store.kgBy.ven=store.kgBy.dosbi; } } }catch(e){}
 function save(){ try{ localStorage.setItem("kb15-v2",JSON.stringify(store)); }catch(e){} }
-function kgFor(s){ return store.kgBy[s.wk]||s.kg; }
+function kgFor(s){ return snapKg(store.kgBy[s.wk]||s.kg); }
 function doneThisWeek(id){ var ws=weekStart(); return store.log.some(function(e){ return e.id===id && e.d>=ws; }); }
 function weekText(){
   var n=0,b=0; ORDER.forEach(function(id){ if(doneThisWeek(id)){ if(SESSIONS[id].bonus) b++; else n++; } });
@@ -658,7 +786,7 @@ function weekText(){
 function exHtml(e,kg){
   var ld=(e.l!==undefined)?e.l:(kg+" kg");
   return '<div class="ex"><div class="exfig">'+FIG.svg(e.fig)+'</div><div class="extxt"><b>'+esc(e.n)+'</b><span class="reps num">'+esc(e.r)+'</span>'+
-    '<span class="load num">'+(ld?esc(ld)+' · ':'')+fmt(e.t)+(e.sp&&!e.warm?' · ≈ '+String(e.sp).replace('.',',')+' s par rép.':'')+'</span>'+(e.c?'<span class="cue">'+esc(e.c)+'</span>':'')+
+    '<span class="load num">'+(ld?esc(ld)+' · ':'')+fmt(e.t)+(e.sp&&!e.warm?' · ≈ '+String(e.sp).replace('.',',')+' s par rép.':'')+'</span>'+(e.c?'<span class="cue">'+esc(e.c)+'</span>':'')+(e.warm?'':tipsHtml(e))+
     (e.v?'<a class="vid" href="https://www.youtube.com/results?search_query='+encodeURIComponent(e.v)+'" target="_blank" rel="noopener">Voir en vidéo</a>':'')+'</div></div>';
 }
 function tlHtml(b){
@@ -669,7 +797,7 @@ function tlHtml(b){
 function renderDay(s){
   var kg=kgFor(s), h='<div class="side"><div class="intro"><h2>'+esc(s.day+" · "+s.title)+'</h2><p>'+fmtDur(s.total)+' · échauffement, 4 tours, '+esc(s.blocks[2].name.toLowerCase())+'</p>'+(s.bonus?'<span class="tagb">Bonus, facultatif</span>':'')+'</div>';
   if(doneThisWeek(s.id)) h+='<div class="state">Séance faite cette semaine</div>';
-  h+='<div class="weight"><div class="kgbox"><button type="button" class="kgb" data-kgs="'+s.id+'" data-d="-2" aria-label="Baisser le poids de cette séance de 2 kg"'+(kg<=6?' disabled':'')+'>−</button><span class="kg num">'+kg+' kg</span><button type="button" class="kgb" data-kgs="'+s.id+'" data-d="2" aria-label="Augmenter le poids de cette séance de 2 kg"'+(kg>=32?' disabled':'')+'>+</button></div><p>'+esc(s.why)+' <span class="rec">'+(kg===s.kg?'Poids conseillé pour débuter.':'Conseillé pour débuter : '+s.kg+' kg.')+'</span></p></div>';
+  h+='<div class="weight"><div class="kgbox"><button type="button" class="kgb" data-kgs="'+s.id+'" data-d="-1" aria-label="Baisser le poids de cette séance d\'un cran"'+(kg<=KGS[0]?' disabled':'')+'>−</button><span class="kg num">'+kg+' kg</span><button type="button" class="kgb" data-kgs="'+s.id+'" data-d="1" aria-label="Augmenter le poids de cette séance d\'un cran"'+(kg>=KGS[KGS.length-1]?' disabled':'')+'>+</button></div><p>'+esc(s.why)+' <span class="rec">'+(kg===s.kg?'Poids conseillé pour débuter.':'Conseillé pour débuter : '+s.kg+' kg.')+'</span></p></div>';
   h+='<p class="how">Un seul réglage pour toute la séance. Trop facile sur tous les tours ? Touche + pour cette séance.</p>';
   h+='<button type="button" class="go" data-go="'+s.id+'" data-from="0">Démarrer la séance</button></div><div class="cards">';
   s.blocks.forEach(function(b,i){
@@ -698,16 +826,21 @@ function refresh(){ ORDER.forEach(function(id){ renderDay(SESSIONS[id]); }); ren
     b.setAttribute("aria-label",s.day+" : "+s.title+(s.bonus?" (bonus)":"")+(id===TODAY?", aujourd'hui":""));
     b.innerHTML="<b>"+s.letter+"</b><small>"+esc(s.tab)+"</small>"; nav.appendChild(b);
   });
-  var g=document.createElement("button"); g.type="button"; g.id="t-guide"; g.dataset.tab="guide"; g.setAttribute("role","tab"); g.className="chip"; g.innerHTML="<b>?</b><small>Guide</small>"; nav.appendChild(g);
 })();
 
 /* ---------- Navigation, en-tête repliable ---------- */
-var TABS=ORDER.concat(["guide"]), topEl=document.querySelector("header.top"), lastY=0;
+var TABS=ORDER.concat(["guide"]), topEl=document.querySelector("header.top"), lastY=0, lastDay=TODAY, menuBtn=$("menuBtn");
 function show(id){
-  TABS.forEach(function(t){ $("t-"+t).setAttribute("aria-selected",t===id?"true":"false"); $("p-"+t).classList.toggle("active",t===id); });
+  TABS.forEach(function(t){ var c=$("t-"+t); if(c) c.setAttribute("aria-selected",t===id?"true":"false"); $("p-"+t).classList.toggle("active",t===id); });
+  if(id!=="guide") lastDay=id;
+  menuBtn.setAttribute("aria-expanded",id==="guide"?"true":"false");
+  menuBtn.setAttribute("aria-label",id==="guide"?"Fermer le menu":"Menu : réglages et guide");
+  $("menuIco").setAttribute("d",id==="guide"?"M6 6l12 12M18 6L6 18":"M4 7h16M4 12h16M4 17h16");
   topEl.classList.remove("hide");
   if(location.hash.slice(1)!==id){ try{ history.replaceState(null,"","#"+id); }catch(e){} }
 }
+/* Menu en haut à droite : réglages et guide. Un second appui ramène au jour affiché avant. */
+menuBtn.addEventListener("click",function(){ show(menuBtn.getAttribute("aria-expanded")==="true"?lastDay:"guide"); window.scrollTo(0,0); });
 $("week").addEventListener("click",function(ev){ var b=ev.target.closest("button[data-tab]"); if(!b) return; show(b.dataset.tab); window.scrollTo(0,0); });
 window.addEventListener("hashchange",function(){ var h=location.hash.slice(1); if(TABS.indexOf(h)>=0) show(h); });
 window.addEventListener("scroll",function(){
@@ -717,14 +850,21 @@ window.addEventListener("scroll",function(){
 },{passive:true});
 
 
+/* ---------- App iOS (Capacitor) ----------
+   Dans l'app, le son, l'haptique et l'écran allumé passent par le plugin natif KBAudio. Hors Capacitor, NAT vaut null et rien ne change. */
+var NAT=(function(){ try{ var c=window.Capacitor; return (c&&c.isNativePlatform&&c.isNativePlatform()&&c.Plugins&&c.Plugins.KBAudio)||null; }catch(e){ return null; } })();
+function nat(m,o){ try{ NAT[m](o||{}).catch(function(){}); }catch(e){} }
+var natVoice=""; if(NAT){ try{ natVoice=localStorage.getItem("kb15-voix-ios")||""; }catch(e){} }
+
 /* ---------- Son, vibration, écran ---------- */
 /* iOS ne laisse que deux réglages à une web app, et aucun ne fait les deux :
    « ambient »  : le son se superpose à la musique d'une autre app, mais le mode silencieux le coupe ;
    « playback » : le son passe en mode silencieux, mais met en pause la musique des autres apps. */
-function applyMode(){ try{ if(navigator.audioSession) navigator.audioSession.type=store.mix?"ambient":"playback"; }catch(e){} }
+function applyMode(){ if(NAT){ nat("prepare"); return; } try{ if(navigator.audioSession) navigator.audioSession.type=store.mix?"ambient":"playback"; }catch(e){} }
 applyMode();
 var ac=null;
 function ensureAudio(){
+  if(NAT){ nat("prepare"); return; }
   try{
     var C=window.AudioContext||window.webkitAudioContext;
     if(ac&&ac.state==="closed") ac=null;
@@ -732,11 +872,11 @@ function ensureAudio(){
     if(ac&&ac.state!=="running") ac.resume().catch(function(){});
   }catch(e){}
 }
-function resetAudio(){ hush(); voxWait={}; try{ if(ac&&ac.state!=="closed") ac.close(); }catch(e){} ac=null; ensureAudio(); }
-function beep(f,d){ if(!store.sound||!ac) return; try{ var o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime; o.frequency.value=f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.4,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.start(t); o.stop(t+d+0.03); }catch(e){} }
-function buzz(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
+function resetAudio(){ if(NAT){ hush(); ensureAudio(); return; } hush(); voxWait={}; try{ if(ac&&ac.state!=="closed") ac.close(); }catch(e){} ac=null; ensureAudio(); }
+function beep(f,d){ if(NAT){ if(store.sound) nat("beep",{frequency:f,duration:d}); return; } if(!store.sound||!ac) return; try{ var o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime; o.frequency.value=f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.4,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+d); o.start(t); o.stop(t+d+0.03); }catch(e){} }
+function buzz(p){ if(NAT){ nat("buzz",{pattern:[].concat(p)}); return; } try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
 var wl=null;
-function keepAwake(on){ try{ if(on&&!wl&&navigator.wakeLock){ navigator.wakeLock.request("screen").then(function(l){ wl=l; l.addEventListener("release",function(){ wl=null; }); }).catch(function(){}); } else if(!on&&wl){ wl.release().catch(function(){}); wl=null; } }catch(e){} }
+function keepAwake(on){ if(NAT){ nat("keepAwake",{on:!!on}); return; } try{ if(on&&!wl&&navigator.wakeLock){ navigator.wakeLock.request("screen").then(function(l){ wl=l; l.addEventListener("release",function(){ wl=null; }); }).catch(function(){}); } else if(!on&&wl){ wl.release().catch(function(){}); wl=null; } }catch(e){} }
 document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible"&&T&&T.running){ keepAwake(true); ensureAudio(); } });
 
 /* ---------- Voix ----------
@@ -759,8 +899,9 @@ function voxLoad(k){
   return w;
 }
 function voxWarm(list){ var i=0; (function next(){ if(i<list.length) voxLoad(list[i++]).then(next); })(); }
-function hush(){ voxSeq++; voxLive.forEach(function(n){ try{ n.stop(); }catch(e){} }); voxLive=[]; }
+function hush(){ if(NAT){ nat("stop"); return; } voxSeq++; voxLive.forEach(function(n){ try{ n.stop(); }catch(e){} }); voxLive=[]; }
 function speak(list){
+  if(NAT){ nat("speak",{phrases:list,voice:natVoice}); return; }
   if(!ac) return;
   hush(); var my=voxSeq;
   Promise.all(list.map(voxLoad)).then(function(bufs){
@@ -795,7 +936,7 @@ function sessionLines(s,kg){
   return L.concat(COMMON).filter(function(k){ if(seen[k]) return false; seen[k]=1; return true; });
 }
 /* Liste complète des phrases, pour fabriquer voix.js. */
-window.KB_LINES=function(){ var L=[], kg; ORDER.forEach(function(id){ L=L.concat(sessionLines(SESSIONS[id],SESSIONS[id].kg)); }); for(kg=6;kg<=32;kg+=2) L.push("Poids : "+kg+" kilos."); return L.filter(function(k,i){ return L.indexOf(k)===i; }); };
+window.KB_LINES=function(){ var L=[], kg; ORDER.forEach(function(id){ L=L.concat(sessionLines(SESSIONS[id],SESSIONS[id].kg)); }); KGS.forEach(function(kg){ L.push("Poids : "+kg+" kilos."); }); return L.filter(function(k,i){ return L.indexOf(k)===i; }); };
 function testVoice(){ ensureAudio(); beep(880,0.1); speak(["Voici la voix de tes séances.","Tour 2 sur 4.",exLine(SESSIONS.lun.blocks[1].ex[0])]); }
 function setMix(on){
   store.mix=!!on; save(); applyMode(); resetAudio(); paintToggles(); beep(880,0.12);
@@ -804,6 +945,38 @@ function setMix(on){
 }
 $("voiceTest").addEventListener("click",testVoice);
 Array.prototype.forEach.call(document.querySelectorAll("button[data-mix]"),function(b){ b.addEventListener("click",function(){ setMix(b.dataset.mix==="1"); }); });
+
+/* Dans l'app, le réglage Musique / Silencieux n'a plus lieu d'être : il laisse la place au choix de la voix. */
+if(NAT) (function(){
+  /* iPhone Duo : la colonne heure / caméra ne doit pas recouvrir le bouton menu. */
+  var css=document.createElement("style");
+  css.textContent="header.top{padding-left:calc(max(16px,env(safe-area-inset-left)) - 16px);padding-right:calc(max(16px,env(safe-area-inset-right)) - 16px)}";
+  document.head.appendChild(css);
+  var btn=$("voiceTest"), card=btn.closest(".card"), modes=card.querySelector(".modes"), hows=card.querySelectorAll(".how");
+  $("pMix").hidden=true; $("pMix").style.display="none"; modes.style.display="none";
+  Array.prototype.forEach.call(document.querySelectorAll(".card h3"),function(h){
+    if(h.textContent!=="Apple Santé") return;
+    h.parentNode.innerHTML='<h3>Apple Santé</h3><p class="how">Dans l\'app, chaque séance terminée s\'enregistre toute seule dans Santé, comme entraînement « Renforcement musculaire » de la durée de la séance. La première fois, iOS te demande l\'autorisation.</p><p class="how">Si tu lances aussi un entraînement sur une Apple Watch, la séance sera comptée deux fois.</p>';
+  });
+  hows[0].textContent="La voix et les bips se superposent à ta musique et passent même en mode silencieux. La musique baisse pendant les annonces, puis remonte.";
+  hows[1].textContent="Pour une voix plus naturelle : Réglages de l'iPhone → Accessibilité → Lire et énoncer → Voix → Français, puis télécharge une voix « premium » ou « améliorée ». Elle apparaîtra ici.";
+  var lab=document.createElement("label"), sel=document.createElement("select");
+  lab.className="fld"; lab.textContent="Voix des annonces"; sel.id="natVoice"; lab.appendChild(sel); card.insertBefore(lab,btn);
+  var Q={premium:" · premium",enhanced:" · améliorée",standard:""};
+  function opt(v,t){ var o=document.createElement("option"); o.value=v; o.textContent=t; sel.appendChild(o); }
+  function fill(){
+    NAT.voices().then(function(r){
+      var b=r.voices.filter(function(v){ return v.id===r.best; })[0];
+      sel.innerHTML=""; opt("","Automatique"+(b?" ("+b.name+(Q[b.quality]||"")+")":""));
+      r.voices.forEach(function(v){ opt(v.id,v.name+(Q[v.quality]||"")+(v.lang==="fr-FR"?"":" · "+v.lang)); });
+      sel.value=natVoice; if(sel.selectedIndex<0) sel.value="";
+    }).catch(function(){});
+  }
+  sel.addEventListener("change",function(){ natVoice=sel.value; try{ localStorage.setItem("kb15-voix-ios",natVoice); }catch(e){} natSync(); testVoice(); });
+  fill();
+  try{ NAT.addListener("voicesChanged",fill); }catch(e){}
+  document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") fill(); });
+})();
 
 /* ---------- Lecteur de séance ---------- */
 var T=null, segFill=[], stepEls=[];
@@ -815,9 +988,49 @@ function locate(s,t){
 }
 function stageHtml(e,i){
   var ld=(e.l!==undefined)?e.l:(T.kg+" kg");
-  return '<div class="pex" data-ei="'+i+'"><div class="pfig">'+FIG.svg(e.fig)+'</div><div class="ptxt"><span class="ord"></span><b>'+esc(e.n)+'</b><span class="reps num">'+esc(e.r)+'</span>'+(ld?'<span class="load num">'+esc(ld)+'</span>':'')+(e.c?'<span class="pcue">'+esc(e.c)+'</span>':'')+(e.vq?'<a class="pvid" href="https://www.youtube.com/results?search_query='+encodeURIComponent(e.vq)+'" target="_blank" rel="noopener">Voir en vidéo</a>':'')+'</div></div>';
+  return '<div class="pex" data-ei="'+i+'"><div class="pfig">'+FIG.svg(e.fig)+'</div><div class="ptxt"><span class="ord"></span><b>'+esc(e.n)+'</b><span class="reps num">'+esc(e.r)+'</span><span class="pcount num"></span>'+(ld?'<span class="load num">'+esc(ld)+'</span>':'')+(e.c?'<span class="pcue">'+esc(e.c)+'</span>':'')+tipsHtml(e)+(e.vq?'<a class="pvid" href="https://www.youtube.com/results?search_query='+encodeURIComponent(e.vq)+'" target="_blank" rel="noopener">Voir en vidéo</a>':'')+'</div></div>';
 }
 function announce(s,at){ say(segLines(s,at.idx,T.kg)); }
+/* Où en est la série, d'après le temps passé dans l'étape (el, sur dur secondes) :
+   c = position dans le cycle de l'animation (null : position de départ), m = miroir (autre bras),
+   txt = répétition en cours, lab = bras ou côté. Le changement de bras tombe à mi-étape, avec l'annonce. */
+var SIDE={bras:["Bras droit","Bras gauche"],"côté":["Côté droit","Côté gauche"],sens:["1er sens","2e sens"]};
+function repPlan(e,dur,el){
+  var r=String(e.r), m=/par (bras|côté|sens)/.exec(r), side=m?m[1]:"", nums=(r.match(/\d+/g)||["1"]).map(Number);
+  var N=Math.max.apply(null,nums), cap=(e.warm?1.5:1)*(e.sp||0), fx=FIG.EX[e.fig], rpc=(fx&&fx.rpc)||1, k, ph, t, i;
+  el=Math.max(0,Math.min(dur-0.001,el));
+  function cyc(k,ph){ return ((k%rpc)+ph)/rpc; }
+  if(!cap){ i=m&&el>=dur/2?1:0; return {c:null,m:i===1&&side!=="sens",txt:"",lab:m?SIDE[side][i]:""}; }
+  if(e.sw===false&&/1-2-3/.test(r)){
+    /* Échelle : 1 par bras, puis 2, puis 3, en changeant de main à chaque marche. */
+    var sets=[1,1,2,2,3,3], per=Math.min(cap,(dur-2)/12), gap=(dur-2-12*per)/5;
+    for(t=2,i=0;i<sets.length;i++){
+      var lab=SIDE.bras[i%2], step="Marche "+(Math.floor(i/2)+1);
+      if(el<t) return {c:null,m:i%2===1,txt:step,lab:lab};
+      if(el<t+sets[i]*per){ k=Math.floor((el-t)/per); ph=(el-t-k*per)/per; return {c:cyc(k,ph),m:i%2===1,txt:step+" · "+(k+1)+"/"+sets[i],lab:lab}; }
+      t+=sets[i]*per+gap;
+    }
+    return {c:null,m:true,txt:"Marche 3",lab:SIDE.bras[1]};
+  }
+  if(e.sw===false&&m){
+    /* Côtés alternés à chaque répétition (dead bug). */
+    var tot=2*N, p2=Math.min(cap,(dur-0.5)/tot), lead=dur-tot*p2;
+    if(el<lead) return {c:null,m:false,txt:"Prêt",lab:""};
+    k=Math.min(tot-1,Math.floor((el-lead)/p2)); ph=Math.min(0.999,(el-lead-k*p2)/p2);
+    return {c:cyc(k,ph),m:false,txt:(Math.floor(k/2)+1)+"/"+N,lab:SIDE[side][k%2]};
+  }
+  var g=m?2:1, h=dur/g, gi=Math.min(g-1,Math.floor(el/h)), loc=el-gi*h, pr=Math.min(cap,(h-0.5)/N), ld=h-N*pr;
+  var mir=gi===1&&side!=="sens", lb=m?SIDE[side][gi]:"";
+  if(loc<ld) return {c:null,m:mir,txt:"Prêt",lab:lb};
+  k=Math.min(N-1,Math.floor((loc-ld)/pr)); ph=Math.min(0.999,(loc-ld-k*pr)/pr);
+  var c=cyc(k,ph); if(gi===1&&side==="sens") c=1-c;
+  return {c:c,m:mir,txt:(k+1)+"/"+N,lab:lb};
+}
+FIG.drive=function(){
+  if(!T||T.fin) return null;
+  var a=locate(T.s,Math.min(now(),T.s.total-0.01));
+  return a.g.kind==="work"?repPlan(a.b.ex[a.g.ei],a.g.dur,a.el):null;
+};
 var easelOverride=null, mqEasel=null;
 try{ mqEasel=window.matchMedia("(vertical-viewport-segments: 2)"); }catch(e){}
 function paintEasel(){
@@ -837,25 +1050,41 @@ paintToggles();
 function openPlayer(sid,from){
   ensureAudio();
   var s=SESSIONS[sid];
-  T={s:s,kg:kgFor(s),video:false,away:false,base:s.starts[from]||0,startedAt:Date.now(),running:true,lastIdx:-1,lastSec:null,warned:false,swDone:false,jump:true,shownB:-1,shownR:"",fin:false};
+  T={s:s,kg:kgFor(s),video:false,away:false,from0:s.starts[from]||0,base:s.starts[from]||0,startedAt:Date.now(),running:true,lastIdx:-1,lastSec:null,warned:false,swDone:false,jump:true,shownB:-1,shownR:"",fin:false};
   $("pTitle").textContent=s.day+" · "+s.title;
   $("pSegs").innerHTML=s.blocks.map(function(b,i){ return '<button type="button" class="seg" data-seg="'+i+'" style="flex:'+b.dur+' 1 0" aria-label="Aller au bloc '+(i+1)+' : '+esc(b.name)+'"><i></i></button>'; }).join("");
   segFill=Array.prototype.slice.call($("pSegs").querySelectorAll("i"));
   pRun.hidden=false; pDone.hidden=true; pQuit.textContent="Quitter"; paintToggles(); paintEasel();
   voxWarm(sessionLines(s,T.kg));
-  player.classList.add("on"); document.body.classList.add("lock"); keepAwake(true); tick();
+  player.classList.add("on"); document.body.classList.add("lock"); keepAwake(true); tick(); natSync();
 }
-function closePlayer(){ T=null; hush(); keepAwake(false); player.classList.remove("on"); document.body.classList.remove("lock"); }
+function closePlayer(){ T=null; hush(); if(NAT) nat("session",{open:false}); keepAwake(false); player.classList.remove("on"); document.body.classList.remove("lock"); }
 function paintSegs(s,t){ segFill.forEach(function(el,i){ var w=(t-s.starts[i])/s.blocks[i].dur; el.style.width=(Math.max(0,Math.min(1,w))*100)+"%"; }); }
+/* App iOS : la séance terminée s'enregistre directement dans Apple Santé (plugin natif, HealthKit). */
+var H={end:0,played:0,ok:false};
+function healthPaint(t,ok,how){ var a=$("dHealth"); a.textContent=t; a.classList.toggle("done",!!ok); if(how) $("dHealthHow").textContent=how; }
+function healthSave(){
+  if(!NAT||!NAT.saveWorkout||!H.end||H.ok) return;
+  healthPaint("Enregistrement dans Apple Santé…",false,"");
+  NAT.saveWorkout({start:H.end-H.played*1000,end:H.end}).then(function(){
+    H.ok=true; healthPaint("Enregistré dans Apple Santé ✓",true,"Entraînement « Renforcement musculaire » de "+Math.round(H.played/60)+" min, visible dans Santé et dans Forme.");
+  }).catch(function(e){ healthPaint("Réessayer l'enregistrement dans Santé",false,(e&&e.message)||"Santé n'a pas enregistré la séance."); });
+}
+$("dHealth").addEventListener("click",function(ev){ if(!NAT) return; ev.preventDefault(); healthSave(); });
 function finish(){
-  var s=T.s; T.fin=true; T.running=false;
-  beep(980,0.6); buzz([300,100,300]); say(["Séance terminée.","Bravo !"]);
+  var s=T.s;
+  /* Heure réelle de fin du chrono (la page a pu être suspendue en arrière-plan) et temps de séance joué. */
+  var endMs=T.running?Math.min(Date.now(),T.startedAt+(s.total-T.base)*1000):Date.now();
+  H={end:endMs,played:Math.max(60,s.total-(T.from0||0)),ok:false};
+  T.fin=true; T.running=false;
+  if(!NAT){ beep(980,0.6); buzz([300,100,300]); say(["Séance terminée.","Bravo !"]); }
+  else setTimeout(function(){ nat("session",{open:false}); },4000);
   store.log.push({d:ymd(new Date()),id:s.id,kg:T.kg}); if(store.log.length>500) store.log=store.log.slice(-500); save();
   paintSegs(s,s.total); pRun.hidden=true; pDone.hidden=false; pQuit.textContent="Fermer";
   var min=Math.round(s.total/60);
   $("dSum").textContent=s.day+" · "+s.title+" · "+min+" min · "+T.kg+" kg";
   $("dWeek").textContent=weekText();
-  $("dHealth").href="shortcuts://run-shortcut?name=Kettlebell&input=text&text="+min;
+  if(NAT) healthSave(); else $("dHealth").href="shortcuts://run-shortcut?name=Kettlebell&input=text&text="+min;
   keepAwake(false); refresh();
 }
 function renderSteps(s,at){
@@ -871,17 +1100,23 @@ function tick(){
   if(t>=s.total){ finish(); return; }
   var at=locate(s,t), g=at.g, b=at.b, nx=s.segs[at.idx+1], rk=g.bi+"-"+g.round;
   if(at.idx!==T.lastIdx){
-    if(T.lastIdx>=0&&!T.jump){ if(g.kind==="work"){ beep(980,0.35); buzz(250); } else { beep(520,0.3); buzz(120); } } else beep(660,0.12);
+    var auto=T.lastIdx>=0&&!T.jump;
+    if(auto){ if(!NAT){ if(g.kind==="work"){ beep(980,0.35); buzz(250); } else { beep(520,0.3); buzz(120); } } } else beep(660,0.12);
     T.lastIdx=at.idx; T.warned=false; T.lastSec=null; T.swDone=false;
-    if(g.bi!==T.shownB){ T.shownB=g.bi; pStage.innerHTML=b.ex.map(stageHtml).join(""); pStage.scrollTop=0; }
+    /* Pendant un repos ou une mise en place, la scène montre déjà l'exercice qui arrive, même s'il est dans le bloc suivant. */
+    var up=null, j; if(g.kind!=="work") for(j=at.idx+1;j<s.segs.length;j++) if(s.segs[j].kind==="work"){ up=s.segs[j]; break; }
+    var vb=up?up.bi:g.bi, focus=g.kind==="work"?g.ei:(up?up.ei:0);
+    if(vb!==T.shownB){ T.shownB=vb; pStage.innerHTML=s.blocks[vb].ex.map(stageHtml).join(""); pStage.scrollTop=0; }
     if(rk!==T.shownR){ T.shownR=rk; renderSteps(s,at); }
-    var moreRounds=b.kind==="rounds"&&g.round+1<b.rounds, focus=g.kind==="work"?g.ei:0;
+    var moreRounds=b.kind==="rounds"&&g.round+1<b.rounds;
     Array.prototype.forEach.call(pStage.querySelectorAll(".pex"),function(el,i){
       el.classList.toggle("now",i===focus); el.classList.toggle("rest",g.kind!=="work");
-      el.querySelector(".ord").textContent = i!==focus ? (g.kind==="work"&&i>focus?"Ensuite":"") : (g.kind==="work"?"Maintenant":(g.kind==="prep"?"Mise en place":(moreRounds?"Repos · à suivre":"Repos")));
+      var fg=el.querySelector("svg.fig"); if(fg){ if(i===focus&&g.kind==="work") fg.setAttribute("data-sync",""); else fg.removeAttribute("data-sync"); }
+      el.querySelector(".pcount").innerHTML="";
+      el.querySelector(".ord").textContent = i!==focus ? (g.kind==="work"&&i>focus?"Ensuite":"") : (g.kind==="work"?"Maintenant":(up?(g.kind==="prep"?"Mise en place · à suivre":"Repos · à suivre"):(moreRounds?"Repos · à suivre":"Repos")));
     });
     pPhase.innerHTML="Bloc "+(g.bi+1)+"/"+s.blocks.length+" · <b>"+esc(b.name)+"</b>"+(b.kind==="rounds"?" · tour "+(g.round+1)+"/"+b.rounds:"");
-    announce(s,at);
+    if(!(NAT&&auto)) announce(s,at);
   }
   T.jump=false;
   pTime.textContent=fmt(at.left);
@@ -895,18 +1130,23 @@ function tick(){
     el.classList.toggle("now",i===at.idx); el.classList.toggle("done",i<at.idx);
     el.querySelector("i").style.width=(Math.max(0,Math.min(1,w))*100)+"%";
     el.querySelector(".sd").textContent= i===at.idx ? fmt(at.left) : fmt(x.dur); });
+  var pc=pStage.querySelector(".pex.now .pcount");
+  if(pc){ var rp=g.kind==="work"?repPlan(b.ex[g.ei],g.dur,at.el):null, ht=rp&&(rp.txt||rp.lab)?(rp.txt?"<b>"+esc(rp.txt)+"</b>":"")+(rp.lab?"<span>"+esc(rp.lab)+"</span>":""):"";
+    if(pc.innerHTML!==ht) pc.innerHTML=ht; }
   var sec=Math.ceil(at.left);
-  if(T.running&&g.kind==="work"&&!T.swDone&&at.el>=g.dur/2){ T.swDone=true; var cue=switchCue(b.ex[g.ei]); if(cue){ say([cue]); beep(760,0.15); } }
+  /* Dans l'app, ces repères sont joués par le natif (natPlan), même app fermée. */
+  if(NAT) sec=-1;
+  if(T.running&&g.kind==="work"&&!T.swDone&&at.el>=g.dur/2&&!NAT){ T.swDone=true; var cue=switchCue(b.ex[g.ei]); if(cue){ say([cue]); beep(760,0.15); } }
   if(T.running&&g.kind!=="work"&&g.dur>=20&&!T.warned&&sec===10){ T.warned=true; say([warnLine(s,at.idx)]); }
   if(T.running&&sec<=3&&sec>=1&&sec!==T.lastSec){ T.lastSec=sec; beep(660,0.08); }
   pPause.textContent=T.running?"Pause":"Reprendre";
 }
 setInterval(tick,200);
-function seek(d){ if(!T||T.fin) return; ensureAudio(); T.base=Math.max(0,Math.min(T.s.total,now()+d)); T.startedAt=Date.now(); T.jump=true; tick(); }
-function jump(t){ if(!T||T.fin) return; ensureAudio(); T.base=Math.max(0,Math.min(T.s.total,t)); T.startedAt=Date.now(); T.lastIdx=-1; T.jump=true; tick(); }
+function seek(d){ if(!T||T.fin) return; ensureAudio(); T.base=Math.max(0,Math.min(T.s.total,now()+d)); T.startedAt=Date.now(); T.jump=true; tick(); natSync(); }
+function jump(t){ if(!T||T.fin) return; ensureAudio(); T.base=Math.max(0,Math.min(T.s.total,t)); T.startedAt=Date.now(); T.lastIdx=-1; T.jump=true; tick(); natSync(); }
 function cur(){ return locate(T.s,Math.min(now(),T.s.total-0.01)); }
-function pauseRun(){ if(!T||T.fin||!T.running) return; T.base=now(); T.running=false; keepAwake(false); hush(); tick(); }
-function resumeRun(){ if(!T||T.fin||T.running) return; ensureAudio(); T.startedAt=Date.now(); T.running=true; keepAwake(true); tick(); }
+function pauseRun(){ if(!T||T.fin||!T.running) return; T.base=now(); T.running=false; keepAwake(false); hush(); tick(); natSync(); }
+function resumeRun(){ if(!T||T.fin||T.running) return; ensureAudio(); T.startedAt=Date.now(); T.running=true; keepAwake(true); tick(); natSync(); }
 pPause.addEventListener("click",function(){ if(!T||T.fin) return; T.video=false; if(T.running) pauseRun(); else resumeRun(); });
 /* Lien vidéo pendant la séance : pause au départ, reprise automatique au retour dans l'app. */
 pStage.addEventListener("click",function(ev){ var a=ev.target.closest("a.pvid"); if(!a||!T||T.fin) return; if(T.running){ pauseRun(); T.video=true; T.away=false; } });
@@ -924,9 +1164,9 @@ $("pPrevB").addEventListener("click",function(){ if(!T||T.fin) return; var a=cur
 $("pNextB").addEventListener("click",function(){ if(!T||T.fin) return; var a=cur(), n=T.s.starts[a.g.bi+1]; jump(n!==undefined?n:T.s.total); });
 $("pSegs").addEventListener("click",function(ev){ var b=ev.target.closest("button[data-seg]"); if(b&&T&&!T.fin) jump(T.s.starts[+b.dataset.seg]); });
 pSteps.addEventListener("click",function(ev){ var b=ev.target.closest("button[data-idx]"); if(b&&T&&!T.fin) jump(T.s.segs[+b.dataset.idx].start); });
-$("pVoice").addEventListener("click",function(){ ensureAudio(); store.voice=!store.voice; save(); paintToggles(); if(store.voice) say(["La voix est activée."]); else hush(); });
+$("pVoice").addEventListener("click",function(){ ensureAudio(); store.voice=!store.voice; save(); paintToggles(); natSync(); if(store.voice) say(["La voix est activée."]); else hush(); });
 $("pMix").addEventListener("click",function(){ setMix(!store.mix); });
-$("pSound").addEventListener("click",function(){ ensureAudio(); store.sound=!store.sound; save(); paintToggles(); if(store.sound) beep(880,0.1); });
+$("pSound").addEventListener("click",function(){ ensureAudio(); store.sound=!store.sound; save(); paintToggles(); natSync(); if(store.sound) beep(880,0.1); });
 var quitArmed=0;
 pQuit.addEventListener("click",function(){
   if(!T||T.fin){ closePlayer(); return; }
@@ -937,7 +1177,7 @@ pQuit.addEventListener("click",function(){
 $("dClose").addEventListener("click",closePlayer);
 $("main").addEventListener("click",function(ev){
   var k=ev.target.closest("button[data-kgs]");
-  if(k){ var ss=SESSIONS[k.dataset.kgs], v=Math.max(6,Math.min(32,kgFor(ss)+(+k.dataset.d))); if(v===ss.kg) delete store.kgBy[ss.wk]; else store.kgBy[ss.wk]=v; save(); refresh(); return; }
+  if(k){ var ss=SESSIONS[k.dataset.kgs], v=KGS[Math.max(0,Math.min(KGS.length-1,KGS.indexOf(kgFor(ss))+(+k.dataset.d)))]; if(v===ss.kg) delete store.kgBy[ss.wk]; else store.kgBy[ss.wk]=v; save(); refresh(); return; }
   var b=ev.target.closest("button[data-go]"); if(b) openPlayer(b.dataset.go,+b.dataset.from);
 });
 
@@ -947,6 +1187,65 @@ histBtn.addEventListener("click",function(){
   resetArmed=Date.now(); histBtn.textContent="Confirmer l'effacement";
   setTimeout(function(){ histBtn.textContent="Effacer l'historique"; },3000);
 });
+
+/* ---------- App iOS : écran de télévision ----------
+   Quand l'iPhone recopie son écran sur une Apple TV, l'app ouvre sur la télé cette même page avec #tv,
+   sans son ni commandes. Le natif lui transmet l'état de la séance (KB_TV) ; le chrono tourne ensuite ici. */
+var TV=location.hash==="#tv";
+if(TV){ document.documentElement.classList.add("tv"); store.voice=false; store.sound=false; }
+window.KB_TV=function(o){
+  if(!TV) return;
+  if(!o||!o.open||!SESSIONS[o.sid]){ if(T) closePlayer(); return; }
+  if(!T||T.s.id!==o.sid) openPlayer(o.sid,0);
+  if(T.fin) return;
+  var el=+o.elapsed||0; if(o.running&&o.at) el+=(Date.now()-o.at)/1000;
+  T.kg=+o.kg||T.kg; T.base=Math.max(0,Math.min(T.s.total,el)); T.startedAt=Date.now(); T.running=!!o.running;
+  T.lastIdx=-1; T.shownB=-1; T.shownR=""; T.jump=true; tick();
+};
+if(NAT){ var tvBtn=$("tvBtn"); tvBtn.hidden=false; tvBtn.addEventListener("click",function(){ try{ $("tvSheet").showModal(); }catch(e){} }); }
+
+/* ---------- App iOS : séance pilotée par le natif ----------
+   La page envoie au plugin la position du chrono et tous les repères sonores à venir. Le natif les joue
+   lui-même (la séance continue app fermée) et affiche la Live Activity ; ses boutons Pause / Reprendre
+   reviennent ici par l'événement « remote ». */
+function natPlan(){
+  var s=T.s, kg=T.kg, t0=now(), C=[], v=store.voice;
+  s.segs.forEach(function(g,i){
+    var b=s.blocks[g.bi], end=g.start+g.dur, c;
+    if(end<=t0) return;
+    if(i>0&&g.start>t0) C.push({t:g.start,f:g.kind==="work"?980:520,d:g.kind==="work"?0.35:0.3,z:[g.kind==="work"?250:120],p:v?segLines(s,i,kg):[]});
+    if(g.kind==="work"){ c=switchCue(b.ex[g.ei]); if(c&&g.start+g.dur/2>t0) C.push({t:g.start+g.dur/2,f:760,d:0.15,p:v?[c]:[]}); }
+    else if(g.dur>=20&&end-10>t0) C.push({t:end-10,p:v?[warnLine(s,i)]:[]});
+    [3,2,1].forEach(function(k){ if(end-k>t0) C.push({t:end-k,f:660,d:0.08}); });
+  });
+  C.push({t:s.total,f:980,d:0.6,z:[300,100,300],p:v?["Séance terminée.","Bravo !"]:[]});
+  if(!store.sound) C.forEach(function(x){ delete x.f; delete x.d; });
+  return C;
+}
+function natSegs(s){
+  return s.segs.map(function(g,i){ var b=s.blocks[g.bi], nx=s.segs[i+1];
+    return {s:g.start,d:g.dur,l:g.label,w:g.kind==="work",
+      b:"Bloc "+(g.bi+1)+"/"+s.blocks.length+" · "+b.name+(b.kind==="rounds"?" · tour "+(g.round+1)+"/"+b.rounds:""),
+      n:nx?"Ensuite : "+(nx.bi!==g.bi?s.blocks[nx.bi].name+" · ":"")+nx.label:"Dernière étape"}; });
+}
+function natSync(){
+  if(!NAT||!T||T.fin) return;
+  nat("session",{sid:T.s.id,kg:T.kg,title:T.s.day+" · "+T.s.title,total:T.s.total,elapsed:now(),running:T.running,voice:natVoice,segs:natSegs(T.s),cues:natPlan()});
+}
+function natApply(running,el){
+  if(!T||T.fin) return;
+  T.base=Math.max(0,Math.min(T.s.total,el)); T.startedAt=Date.now(); T.video=false;
+  if(T.running!==running){ T.running=running; keepAwake(running); }
+  tick();
+}
+if(NAT){
+  try{ NAT.addListener("remote",function(r){ natApply(!!r.running,+r.elapsed||0); }); }catch(e){}
+  /* Retour dans l'app : on se recale sur l'horloge native, qui a continué (ou été mise en pause) pendant l'absence. */
+  document.addEventListener("visibilitychange",function(){
+    if(document.visibilityState!=="visible"||!T||T.fin) return;
+    NAT.sessionState().then(function(r){ if(r&&r.open) natApply(!!r.running,+r.elapsed||0); }).catch(function(){});
+  });
+}
 
 /* ---------- Pas de zoom : ni pincement ni double appui ---------- */
 ["gesturestart","gesturechange","gestureend"].forEach(function(n){ document.addEventListener(n,function(e){ e.preventDefault(); },{passive:false}); });
@@ -959,7 +1258,7 @@ refresh();
 var h0=location.hash.slice(1);
 show(TABS.indexOf(h0)>=0?h0:TODAY);
 FIG.start();
-try{ if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(function(){}); }catch(e){}
+try{ if(!NAT && "serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(function(){}); }catch(e){}
 })();
 
 </script>
